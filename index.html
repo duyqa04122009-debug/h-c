@@ -69,6 +69,9 @@ nav span{display:block;font-size:20px}
 <section id="docs">
   <h1>Tài liệu</h1>
   <input id="q" type="search" placeholder="Tìm theo tên hoặc môn" aria-label="Tìm tài liệu">
+  <div class="card" id="add" hidden><b>Chia sẻ tài liệu</b>
+    <input id="t" placeholder="Tên tài liệu" maxlength="100"><input id="m" placeholder="Môn" maxlength="30"><input id="l" type="url" placeholder="Link https (Google Drive...)">
+    <button class="main" id="post" style="margin-top:12px">Đăng tài liệu</button><p id="pmsg" role="status"></p></div>
   <div id="list"></div>
   <p class="card" id="empty" hidden>Chưa có tài liệu này. Bạn thử từ khóa khác nhé.</p>
 </section>
@@ -90,32 +93,35 @@ nav span{display:block;font-size:20px}
 
 <section id="me">
   <h1>Của tôi</h1>
-  <div class="card"><b>Pet đồng hành: <span id="pet">🐱</span></b>
-    <div class="row" style="margin-top:10px"><button class="pet sel">🐱</button><button class="pet">🐶</button><button class="pet">🐰</button><button class="pet">🐹</button></div>
+  <div class="card"><b>Pet đồng hành: <span id="pet"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cat%20face/3D/cat_face_3d.png" alt="Mèo" width="72" height="72"></span></b>
+    <div class="row" style="margin-top:10px"><button class="pet sel"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cat%20face/3D/cat_face_3d.png" alt="Mèo" width="44" height="44"></button><button class="pet"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Dog%20face/3D/dog_face_3d.png" alt="Cún" width="44" height="44"></button><button class="pet"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rabbit%20face/3D/rabbit_face_3d.png" alt="Thỏ" width="44" height="44"></button><button class="pet"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hamster/3D/hamster_3d.png" alt="Chuột hamster" width="44" height="44"></button></div>
   </div>
-  <div class="card row"><div>Tài khoản</div><button data-go="login">Đăng ký</button></div>
+  <div class="card row"><div>Tài khoản</div><button data-go="login">Mở</button></div>
   <div class="card row"><div>Chế độ tối</div><button id="dark" aria-pressed="false">Bật</button></div>
   <div class="card row"><div>Hiệu ứng chuyển động</div><button id="fx" aria-pressed="true">Tắt</button></div>
 </section>
 <section id="login">
-  <h1>Tạo tài khoản</h1>
+  <h1>Tài khoản</h1>
   <div class="card">
     <input type="email" placeholder="Email" aria-label="Email">
     <input type="password" id="pw" placeholder="Mật khẩu" aria-label="Mật khẩu">
-    <p id="tree" style="font-size:48px;text-align:center">🌰</p>
+    <p style="text-align:center"><img id="tree" alt="Cây mật khẩu" width="80" height="80" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chestnut/3D/chestnut_3d.png"></p>
     <p style="text-align:center">Mật khẩu càng mạnh, cây càng cao. Chọn pet ở mục Tôi.</p>
-    <p style="text-align:center">Đăng nhập thật sẽ có ở giai đoạn 1.</p>
+    <button class="main" id="signup" style="width:100%;margin-bottom:8px">Đăng ký</button>
+    <button id="signin" style="width:100%;margin-bottom:8px">Đăng nhập</button>
+    <button id="google" style="width:100%;margin-bottom:8px">Tiếp tục với Google</button>
+    <p id="msg" role="status" style="text-align:center"></p>
     <button data-go="home" style="width:100%">Xem thử với vai khách</button>
   </div>
 </section>
 <p class="note">Bản mẫu giao diện, số liệu và bài đăng chỉ để minh họa.</p>
 </main>
 <nav>
-  <button data-go="home" class="sel"><span>🏠</span>Nhà</button>
-  <button data-go="docs"><span>📚</span>Tài liệu</button>
-  <button data-go="study"><span>✏️</span>Học</button>
-  <button data-go="chat"><span>💬</span>Nhóm</button>
-  <button data-go="me"><span>🌱</span>Tôi</button>
+  <button data-go="home" class="sel"><span><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/House/3D/house_3d.png" alt="" width="28" height="28"></span>Nhà</button>
+  <button data-go="docs"><span><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Books/3D/books_3d.png" alt="" width="28" height="28"></span>Tài liệu</button>
+  <button data-go="study"><span><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pencil/3D/pencil_3d.png" alt="" width="28" height="28"></span>Học</button>
+  <button data-go="chat"><span><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Speech%20balloon/3D/speech_balloon_3d.png" alt="" width="28" height="28"></span>Nhóm</button>
+  <button data-go="me"><span><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Seedling/3D/seedling_3d.png" alt="" width="28" height="28"></span>Tôi</button>
 </nav>
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -127,21 +133,49 @@ function go(id){
   scrollTo(0,0);
 }
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-const docs=[['Đề cương Toán 12','Toán'],['Sơ đồ tư duy Vợ nhặt','Ngữ văn'],['600 từ vựng thường gặp','Tiếng Anh'],['Công thức Vật lí 11','Vật lí'],['Bảng tuần hoàn dễ nhớ','Hóa học']];
+let docs=[['Đề cương Toán 12','Toán'],['Sơ đồ tư duy Vợ nhặt','Ngữ văn'],['600 từ vựng thường gặp','Tiếng Anh'],['Công thức Vật lí 11','Vật lí'],['Bảng tuần hoàn dễ nhớ','Hóa học']];
 function show(){
   const q=$('#q').value.toLowerCase();
   const found=docs.filter(d=>d.join(' ').toLowerCase().includes(q));
-  $('#list').innerHTML=found.map(d=>`<div class="card row"><div><b>${d[0]}</b><br>${d[1]}</div><button>Xem</button></div>`).join('');
+  $('#list').replaceChildren(...found.map(d=>{const c=document.createElement('div');c.className='card row';
+  const x=document.createElement('div'),b=document.createElement('b');b.textContent=d[0];x.append(b,document.createElement('br'),d[1]);c.append(x);
+  const v=document.createElement('button');v.textContent=d[2]?'Xem':'Mẫu';v.onclick=()=>d[2]&&d[2].startsWith('https://')&&open(d[2],'_blank','noopener');c.append(v);
+  if(d[3]){const r=document.createElement('button');r.textContent='Xóa';r.onclick=()=>confirm('Xóa tài liệu này?')&&window.removeDoc(d[3]);c.append(r)}
+  return c}));
   $('#empty').hidden=found.length>0;
 }
 $('#q').oninput=show;show();
+window.setDocs=a=>{docs=a;show()};
 $$('[data-m]').forEach(b=>b.onclick=()=>{const c=$('.hero');c.classList.remove('ru','heo');if(b.dataset.m)c.classList.add(b.dataset.m);
 c.querySelector('p b').textContent={'':'Cây của bạn đang xanh tốt',ru:'Cây hơi rũ rồi',heo:'Cây đang héo, cần được tưới'}[b.dataset.m]});
 $('#pw').oninput=e=>{const v=e.target.value,n=(v.length>=8)+/[A-Z]/.test(v)+/\d/.test(v)+/\W/.test(v);$('#tree').textContent=v?['🌱','🌱','🌿','🪴','🌳'][n]:'🌰'};
 $$('.book').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;show();go('docs')});
-$$('.pet').forEach(b=>b.onclick=()=>{$$('.pet').forEach(x=>x.classList.toggle('sel',x===b));$('#pet').textContent=b.textContent});
+$$('.pet').forEach(b=>b.onclick=()=>{$$('.pet').forEach(x=>x.classList.toggle('sel',x===b));$('#pet').innerHTML=b.innerHTML});
 $('#dark').onclick=e=>{const on=document.documentElement.classList.toggle('dark');e.target.textContent=on?'Tắt':'Bật';e.target.setAttribute('aria-pressed',on)};
 $('#fx').onclick=e=>{const off=document.body.classList.toggle('calm');e.target.textContent=off?'Bật':'Tắt';e.target.setAttribute('aria-pressed',!off)};
+</script>
+<script type="module">
+import {config} from './firebase-config.js';
+const $=s=>document.querySelector(s), say=t=>$('#msg').textContent=t;
+if(!config.apiKey){['signup','signin','google'].forEach(i=>$('#'+i).onclick=()=>say('Chưa gắn Firebase. Điền file firebase-config.js.'))}
+else{
+const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const [{initializeApp},A,F]=await Promise.all([import(V+'app.js'),import(V+'auth.js'),import(V+'firestore.js')]);
+const app=initializeApp(config),auth=A.getAuth(app),db=F.getFirestore(app);
+let user=null,snap=[];
+const draw=()=>window.setDocs(snap.map(d=>{const x=d.data();return [x.title,x.subject,x.link,user&&user.uid===x.uid?d.id:null]}));
+F.onSnapshot(F.query(F.collection(db,'docs'),F.orderBy('time','desc'),F.limit(50)),q=>{snap=q.docs;draw()},()=>{$('#pmsg').textContent='Không tải được tài liệu.'});
+A.onAuthStateChanged(auth,u=>{user=u;$('#add').hidden=!u;say(u?'Đã đăng nhập: '+(u.email||u.displayName):'');draw()});
+const run=f=>async()=>{try{await f()}catch(e){say('Chưa được, hãy kiểm tra lại ('+e.code+')')}};
+const cred=()=>[auth,$('#login input[type=email]').value,$('#pw').value];
+$('#signup').onclick=run(()=>A.createUserWithEmailAndPassword(...cred()));
+$('#signin').onclick=run(()=>A.signInWithEmailAndPassword(...cred()));
+$('#google').onclick=run(()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()));
+$('#post').onclick=async()=>{const title=$('#t').value.trim(),subject=$('#m').value.trim(),link=$('#l').value.trim(),m=$('#pmsg');
+ if(!title||!subject||!link.startsWith('https://'))return m.textContent='Điền đủ 3 ô, link bắt đầu bằng https://';
+ try{await F.addDoc(F.collection(db,'docs'),{title,subject,link,uid:user.uid,time:F.serverTimestamp()});$('#t').value=$('#l').value='';m.textContent='Đã đăng.'}catch(e){m.textContent='Không đăng được ('+e.code+')'}};
+window.removeDoc=id=>F.deleteDoc(F.doc(db,'docs',id));
+}
 </script>
 </body>
 </html>
