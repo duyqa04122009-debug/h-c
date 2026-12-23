@@ -47,6 +47,7 @@ nav span{display:block;font-size:20px}
 .bub.mine{align-self:flex-end;background:var(--green);color:#2F3B2F}.bub small{display:block;font-weight:900}
 .bub button{min-height:32px;font-size:12px;padding:0 10px}
 nav button.new span::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#E5735C;vertical-align:top}
+textarea{width:100%;font:inherit;margin:10px 0;border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card);color:var(--ink)}input[type=file]{padding:10px;font-size:14px}#tools a{display:block;margin-top:8px;color:var(--ink);font-weight:900}
 </style>
 </head>
 <body>
@@ -77,6 +78,7 @@ nav button.new span::after{content:"";display:inline-block;width:10px;height:10p
     <button class="book" style="height:124px">Hóa học</button>
   </div>
   <div class="card row"><div><b>Còn 180 ngày</b><br>đến kỳ thi của bạn</div><button data-go="study">Ôn ngay</button></div>
+  <p style="text-align:center;margin-top:28px;font-size:14px;opacity:.7">Made by Xuan Duy</p>
 </section>
 
 <section id="docs">
@@ -91,10 +93,12 @@ nav button.new span::after{content:"";display:inline-block;width:10px;height:10p
 
 <section id="study">
   <h1>Học tập</h1>
+  <div class="card" id="tools"></div>
   <div class="card row"><div><b>Flashcard</b><br>Lật thẻ nhớ bài</div><button>Mở</button></div>
   <div class="card row"><div><b>Quiz và đấu 1v1</b><br>Thử sức với bạn bè</div><button>Mở</button></div>
   <div class="card row"><div><b>Pomodoro</b><br>25 phút tập trung</div><button>Mở</button></div>
   <div class="card row"><div><b>Sổ lỗi sai</b><br>Xem lại câu đã sai</div><button>Mở</button></div>
+  <div id="tools"></div>
 </section>
 
 <section id="chat">
@@ -217,5 +221,7 @@ $('#post').onclick=async()=>{const title=$('#t').value.trim(),subject=$('#m').va
 window.removeDoc=id=>F.deleteDoc(F.doc(db,'docs',id));
 }
 </script>
+<script src="tools.js"></script>
+<script type="module" src="./tools.js"></script>
 </body>
 </html>
