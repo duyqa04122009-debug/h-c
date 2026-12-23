@@ -34,6 +34,19 @@ nav span{display:block;font-size:20px}
 .note{font-size:14px;text-align:center;margin-top:24px;opacity:.8}
 .ru .sway,.heo .sway{animation:none;transform:rotate(22deg);filter:sepia(.5)}
 .heo .sway{transform:rotate(50deg) scale(.85);filter:sepia(1) saturate(2)}
+.prof{text-align:center;background:linear-gradient(var(--green) 0 76px,var(--card) 76px)}
+.ava{width:120px;height:120px;margin:12px auto 0;border-radius:50%;background:var(--card);border:6px solid var(--peach);display:grid;place-items:center}
+.prof h2{margin:10px 0 0;font-size:22px;word-break:break-all}.prof p{font-size:14px;opacity:.75;word-break:break-all}
+.prof button{width:100%;margin-top:10px}
+.stats{display:flex;gap:8px;margin-top:10px}.stats div{flex:1;background:var(--bg);border-radius:18px;padding:10px 4px;text-align:center;font-size:13px}
+.stats b{display:block;font-size:26px}
+.prof input{margin-bottom:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:12px}.tabs button{flex:none}
+#msgs{height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bub{align-self:flex-start;max-width:85%;background:var(--bg);border-radius:18px;padding:8px 14px;word-break:break-word;white-space:pre-wrap}
+.bub.mine{align-self:flex-end;background:var(--green);color:#2F3B2F}.bub small{display:block;font-weight:900}
+.bub button{min-height:32px;font-size:12px;padding:0 10px}
+nav button.new span::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#E5735C;vertical-align:top}
 </style>
 </head>
 <body>
@@ -85,10 +98,14 @@ nav span{display:block;font-size:20px}
 </section>
 
 <section id="chat">
-  <h1>Cộng đồng</h1>
-  <div class="card"><b>Nhóm ôn Toán 12</b><br>Ai giải giúp mình câu 45 với?</div>
-  <div class="card"><b>Hỏi bài ẩn danh</b><br>Làm sao nhớ công thức lượng giác?</div>
-  <div class="card"><b>Confession</b><br>Bài đăng được duyệt trước khi hiện.</div>
+  <h1>Trò chuyện</h1>
+  <p class="card" id="needlogin">Đăng nhập để vào phòng chat nhé. <button data-go="login">Đăng nhập</button></p>
+  <div id="chatbox" hidden>
+    <div class="tabs"><button data-room="chung" class="sel">Chung</button><button data-room="toan">Toán</button><button data-room="van">Ngữ văn</button><button data-room="anh">Tiếng Anh</button></div>
+    <div class="card" id="msgs" aria-live="polite"></div>
+    <div class="row"><div><input id="text" maxlength="500" placeholder="Nhắn gì đó..." aria-label="Tin nhắn"></div><button class="main" id="send" style="margin-top:14px">Gửi</button></div>
+    <p id="cmsg" role="status"></p>
+  </div>
 </section>
 
 <section id="me">
@@ -102,22 +119,27 @@ nav span{display:block;font-size:20px}
 </section>
 <section id="login">
   <h1>Tài khoản</h1>
-  <div class="card">
+  <div class="card prof" id="prof" hidden>
+    <div class="ava" id="ava"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cat%20face/3D/cat_face_3d.png" alt="Pet của bạn" width="88" height="88"></div>
+    <h2 id="name"></h2><p id="mail"></p>
+    <input id="newnick" maxlength="20" placeholder="Đặt biệt danh mới" aria-label="Biệt danh"><button class="main" id="savenick">Lưu biệt danh</button>
+    <button id="copy">Sao chép mã tài khoản</button>
+    <button id="signout">Đăng xuất</button>
+  </div>
+  <div class="card" id="form">
+    <p style="text-align:center"><img id="tree" alt="Cây mật khẩu" width="80" height="80" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chestnut/3D/chestnut_3d.png"></p>
+    <p style="text-align:center">Mật khẩu càng mạnh, cây càng cao</p>
     <input type="email" placeholder="Email" aria-label="Email">
     <input type="password" id="pw" placeholder="Mật khẩu" aria-label="Mật khẩu">
-    <p style="text-align:center"><img id="tree" alt="Cây mật khẩu" width="80" height="80" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chestnut/3D/chestnut_3d.png"></p>
-    <p style="text-align:center">Mật khẩu càng mạnh, cây càng cao. Chọn pet ở mục Tôi.</p>
-    <button class="main" id="signup" style="width:100%;margin-bottom:8px">Đăng ký</button>
-    <button id="signin" style="width:100%;margin-bottom:8px">Đăng nhập</button>
-    <button id="google" style="width:100%;margin-bottom:8px">Tiếp tục với Google</button>
-    <p id="msg" role="status" style="text-align:center"></p>
-    <p id="uid" style="font-size:13px;text-align:center;user-select:all;word-break:break-all"></p>
-    <button id="signout" style="width:100%;margin-bottom:8px" hidden>Đăng xuất</button>
-    <button data-go="home" style="width:100%">Xem thử với vai khách</button>
+    <button class="main" id="signin" style="width:100%;margin-top:14px">Đăng nhập</button>
+    <button id="signup" style="width:100%;margin-top:8px">Đăng ký tài khoản mới</button>
+    <button id="google" style="width:100%;margin-top:8px">Tiếp tục với Google</button>
+    <button data-go="home" style="width:100%;margin-top:8px;border:0">Xem thử với vai khách</button>
   </div>
+  <p id="msg" role="status" style="text-align:center;margin-top:10px"></p>
   <div class="card" id="admin" hidden></div>
 </section>
-<p class="note">Bản mẫu giao diện, số liệu và bài đăng chỉ để minh họa.</p>
+<p class="note">Phần Học và chuỗi ngày trên màn Nhà đang là dữ liệu mẫu.</p>
 </main>
 <nav>
   <button data-go="home" class="sel"><span><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/House/3D/house_3d.png" alt="" width="28" height="28"></span>Nhà</button>
@@ -133,6 +155,7 @@ $('#hi').textContent=(h<11?'Chào buổi sáng':h<14?'Trưa rồi, nghỉ chút 
 function go(id){
   $$('section').forEach(s=>s.classList.toggle('on',s.id===id));
   $$('nav button').forEach(b=>b.classList.toggle('sel',b.dataset.go===id));
+  $('.note').hidden=id==='login';
   scrollTo(0,0);
 }
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -154,7 +177,8 @@ $$('[data-m]').forEach(b=>b.onclick=()=>{const c=$('.hero');c.classList.remove('
 c.querySelector('p b').textContent={'':'Cây của bạn đang xanh tốt',ru:'Cây hơi rũ rồi',heo:'Cây đang héo, cần được tưới'}[b.dataset.m]});
 $('#pw').oninput=e=>{const v=e.target.value,n=(v.length>=8)+/[A-Z]/.test(v)+/\d/.test(v)+/\W/.test(v);$('#tree').src=v?['https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Seedling/3D/seedling_3d.png', 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Seedling/3D/seedling_3d.png', 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Herb/3D/herb_3d.png', 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Potted%20plant/3D/potted_plant_3d.png', 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Deciduous%20tree/3D/deciduous_tree_3d.png'][n]:'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chestnut/3D/chestnut_3d.png'};
 $$('.book').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;show();go('docs')});
-$$('.pet').forEach(b=>b.onclick=()=>{$$('.pet').forEach(x=>x.classList.toggle('sel',x===b));$('#pet').innerHTML=b.innerHTML});
+$$('.pet').forEach((b,i)=>b.onclick=()=>{try{localStorage.setItem('pet',i)}catch(e){}$$('.pet').forEach(x=>x.classList.toggle('sel',x===b));$('#pet').innerHTML=b.innerHTML;$('#ava').innerHTML=b.innerHTML.replace(/"44"/g,'"88"')});
+try{const i=localStorage.getItem('pet');if(i!==null)$$('.pet')[i].click()}catch(e){}
 $('#dark').onclick=e=>{const on=document.documentElement.classList.toggle('dark');e.target.textContent=on?'Tắt':'Bật';e.target.setAttribute('aria-pressed',on)};
 $('#fx').onclick=e=>{const off=document.body.classList.toggle('calm');e.target.textContent=off?'Bật':'Tắt';e.target.setAttribute('aria-pressed',!off)};
 </script>
@@ -172,14 +196,17 @@ F.onSnapshot(F.query(F.collection(db,'docs'),F.orderBy('time','desc'),F.limit(50
 window.report=async id=>{const d=snap.find(d=>d.id===id);if(!d||!confirm('Báo cáo tài liệu này là vi phạm?'))return;
  try{await F.setDoc(F.doc(db,'reports',id+'_'+user.uid),{docId:id,title:d.data().title,owner:d.data().uid,by:user.uid,time:F.serverTimestamp()});alert('Đã gửi báo cáo.')}catch(e){alert('Không gửi được. Có thể bạn đã báo cáo tài liệu này rồi.')}};
 A.onAuthStateChanged(auth,async u=>{user=u;admin=false;$('#admin').hidden=true;
-['#login input[type=email]','#pw','#tree'].forEach(i=>$(i).hidden=!!u);
+$('#form').hidden=!!u;$('#prof').hidden=!u;if(u){$('#name').textContent=u.displayName||'Bạn mới';$('#mail').textContent=u.email;$('#ava').innerHTML=$('#pet').innerHTML.replaceAll('"72"','"88"').replaceAll('"44"','"88"')}
 if(u){try{admin=(await F.getDoc(F.doc(db,'admins',u.uid))).exists()}catch(e){}
- $('#uid').textContent='Mã tài khoản (UID): '+u.uid;if(admin)(await import('./admin.js')).start(F,db)}else $('#uid').textContent='';$('#add').hidden=!u;['signup','signin','google'].forEach(i=>$('#'+i).hidden=!!u);$('#signout').hidden=!u;say(u?'Đã đăng nhập: '+(u.email||u.displayName):'');draw()});
+if(admin)(await import('./admin.js')).start(F,db)}$('#add').hidden=!u;(await import('./chat.js')).start(F,db,u,()=>admin);say('');draw()});
 const err={'auth/popup-closed-by-user':'Cửa sổ Google đã đóng trước khi xong. Bấm lại và chọn tài khoản nhé.',
 'auth/invalid-credential':'Sai email hoặc mật khẩu.','auth/email-already-in-use':'Email này đã đăng ký, hãy bấm Đăng nhập.',
 'auth/weak-password':'Mật khẩu cần ít nhất 6 ký tự.','auth/invalid-email':'Email chưa đúng.'};
-const run=f=>async()=>{say('Đang xử lý...');try{const r=await f();say('Đã đăng nhập: '+r.user.email)}catch(e){say(err[e.code]||'Chưa được ('+e.code+')')}};
+const run=f=>async()=>{say('Đang xử lý...');try{const r=await f();say('')}catch(e){say(err[e.code]||'Chưa được ('+e.code+')')}};
+$('#savenick').onclick=async()=>{const n=$('#newnick').value.trim();if(!n)return say('Hãy nhập biệt danh.');
+ try{await A.updateProfile(auth.currentUser,{displayName:n});$('#name').textContent=n;$('#newnick').value='';say('Đã lưu.')}catch(e){say('Chưa lưu được.')}};
 $('#signout').onclick=()=>A.signOut(auth);
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(user.uid);say('Đã sao chép mã.')}catch(e){say('UID: '+user.uid)}};
 const cred=()=>[auth,$('#login input[type=email]').value,$('#pw').value];
 $('#signup').onclick=run(()=>A.createUserWithEmailAndPassword(...cred()));
 $('#signin').onclick=run(()=>A.signInWithEmailAndPassword(...cred()));
