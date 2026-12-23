@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tủ Đề</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8E7;--card:#FFFDF6;--ink:#2F3B2F;--green:#A8D5A2;--peach:#F6B8A8;--line:#EADFC2}
+.dark{--bg:#1F2620;--card:#2A332B;--ink:#F5F0E1;--green:#9CCF96;--line:#3D4A3E}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,sans-serif;padding:env(safe-area-inset-top) 0 110px}
+main{max-width:480px;margin:auto;padding:20px 16px}
+section{display:none}section.on{display:block}
+h1{font-size:26px;font-weight:900;line-height:1.25}h2{font-size:19px;font-weight:900;margin:24px 0 10px}
+button,input{font:700 16px Nunito,sans-serif;color:var(--ink);min-height:48px;border:2px solid var(--line);background:var(--card)}
+button{border-radius:99px;padding:0 18px;cursor:pointer}
+button.main,button.sel{background:var(--green);border-color:var(--green);color:#2F3B2F}
+input{width:100%;border-radius:16px;padding:0 16px;margin-top:14px}
+:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+.card{background:var(--card);border-radius:24px;padding:16px;margin-top:12px;box-shadow:0 4px 14px #7a6a3a14}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>div{flex:1}
+.hero{text-align:center}.hero svg{width:150px}
+.sway{transform-origin:60px 78px;animation:s 3.5s ease-in-out infinite}
+@keyframes s{50%{transform:rotate(5deg)}}
+.calm .sway{animation:none}
+@media(prefers-reduced-motion:reduce){.sway{animation:none}}
+.shelf{display:flex;align-items:flex-end;gap:6px;border-bottom:10px solid #C9A87C;border-radius:6px;padding:0 8px}
+.book{flex:1;min-height:0;border-radius:12px 12px 3px 3px;border:0;padding:8px 0;writing-mode:vertical-rl;color:#2F3B2F;background:var(--green)}
+.book:nth-child(2n){background:var(--peach)}.book:nth-child(3n){background:#F5DC9A}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:100px;padding:4px 0;border-color:transparent;font-size:13px}
+nav span{display:block;font-size:20px}
+.note{font-size:14px;text-align:center;margin-top:24px;opacity:.8}
+.ru .sway,.heo .sway{animation:none;transform:rotate(22deg);filter:sepia(.5)}
+.heo .sway{transform:rotate(50deg) scale(.85);filter:sepia(1) saturate(2)}
+</style>
+</head>
+<body>
+<main>
+<section id="home" class="on">
+  <h1 id="hi">Chào bạn!</h1>
+  <div class="card hero">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Mầm cây mọc từ ngăn tủ">
+      <g class="sway" fill="#A8D5A2" stroke="#5E8C58" stroke-width="3" stroke-linejoin="round">
+        <path d="M60 78V42" fill="none"/>
+        <path d="M60 52C38 54 30 40 30 28c20-2 30 8 30 24Z"/>
+        <path d="M60 44C60 26 72 16 92 18c0 18-14 28-32 26Z"/>
+      </g>
+      <rect x="24" y="76" width="72" height="36" rx="12" fill="#C9A87C"/>
+      <rect x="48" y="88" width="24" height="8" rx="4" fill="#FFF8E7"/>
+    </svg>
+    <p><b>Cây của bạn đang xanh tốt</b><br>Chuỗi 5 ngày học liên tiếp</p>
+    <button class="main" data-go="study">Học 15 phút để tưới cây</button>
+    <p style="margin:12px 0 6px">Xem thử cây khi bạn vắng</p>
+    <button data-m="">Hôm nay</button> <button data-m="ru">2 ngày</button> <button data-m="heo">4 ngày</button>
+  </div>
+  <h2>Kệ sách của bạn</h2>
+  <div class="shelf">
+    <button class="book" style="height:130px">Toán</button>
+    <button class="book" style="height:112px">Ngữ văn</button>
+    <button class="book" style="height:140px">Tiếng Anh</button>
+    <button class="book" style="height:104px">Vật lí</button>
+    <button class="book" style="height:124px">Hóa học</button>
+  </div>
+  <div class="card row"><div><b>Còn 180 ngày</b><br>đến kỳ thi của bạn</div><button data-go="study">Ôn ngay</button></div>
+</section>
+
+<section id="docs">
+  <h1>Tài liệu</h1>
+  <input id="q" type="search" placeholder="Tìm theo tên hoặc môn" aria-label="Tìm tài liệu">
+  <div id="list"></div>
+  <p class="card" id="empty" hidden>Chưa có tài liệu này. Bạn thử từ khóa khác nhé.</p>
+</section>
+
+<section id="study">
+  <h1>Học tập</h1>
+  <div class="card row"><div><b>Flashcard</b><br>Lật thẻ nhớ bài</div><button>Mở</button></div>
+  <div class="card row"><div><b>Quiz và đấu 1v1</b><br>Thử sức với bạn bè</div><button>Mở</button></div>
+  <div class="card row"><div><b>Pomodoro</b><br>25 phút tập trung</div><button>Mở</button></div>
+  <div class="card row"><div><b>Sổ lỗi sai</b><br>Xem lại câu đã sai</div><button>Mở</button></div>
+</section>
+
+<section id="chat">
+  <h1>Cộng đồng</h1>
+  <div class="card"><b>Nhóm ôn Toán 12</b><br>Ai giải giúp mình câu 45 với?</div>
+  <div class="card"><b>Hỏi bài ẩn danh</b><br>Làm sao nhớ công thức lượng giác?</div>
+  <div class="card"><b>Confession</b><br>Bài đăng được duyệt trước khi hiện.</div>
+</section>
+
+<section id="me">
+  <h1>Của tôi</h1>
+  <div class="card"><b>Pet đồng hành: <span id="pet">🐱</span></b>
+    <div class="row" style="margin-top:10px"><button class="pet sel">🐱</button><button class="pet">🐶</button><button class="pet">🐰</button><button class="pet">🐹</button></div>
+  </div>
+  <div class="card row"><div>Tài khoản</div><button data-go="login">Đăng ký</button></div>
+  <div class="card row"><div>Chế độ tối</div><button id="dark" aria-pressed="false">Bật</button></div>
+  <div class="card row"><div>Hiệu ứng chuyển động</div><button id="fx" aria-pressed="true">Tắt</button></div>
+</section>
+<section id="login">
+  <h1>Tạo tài khoản</h1>
+  <div class="card">
+    <input type="email" placeholder="Email" aria-label="Email">
+    <input type="password" id="pw" placeholder="Mật khẩu" aria-label="Mật khẩu">
+    <p id="tree" style="font-size:48px;text-align:center">🌰</p>
+    <p style="text-align:center">Mật khẩu càng mạnh, cây càng cao. Chọn pet ở mục Tôi.</p>
+    <p style="text-align:center">Đăng nhập thật sẽ có ở giai đoạn 1.</p>
+    <button data-go="home" style="width:100%">Xem thử với vai khách</button>
+  </div>
+</section>
+<p class="note">Bản mẫu giao diện, số liệu và bài đăng chỉ để minh họa.</p>
+</main>
+<nav>
+  <button data-go="home" class="sel"><span>🏠</span>Nhà</button>
+  <button data-go="docs"><span>📚</span>Tài liệu</button>
+  <button data-go="study"><span>✏️</span>Học</button>
+  <button data-go="chat"><span>💬</span>Nhóm</button>
+  <button data-go="me"><span>🌱</span>Tôi</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const h=new Date().getHours();
+$('#hi').textContent=(h<11?'Chào buổi sáng':h<14?'Trưa rồi, nghỉ chút nhé':h<18?'Chào buổi chiều':'Chào buổi tối')+'!';
+function go(id){
+  $$('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  $$('nav button').forEach(b=>b.classList.toggle('sel',b.dataset.go===id));
+  scrollTo(0,0);
+}
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const docs=[['Đề cương Toán 12','Toán'],['Sơ đồ tư duy Vợ nhặt','Ngữ văn'],['600 từ vựng thường gặp','Tiếng Anh'],['Công thức Vật lí 11','Vật lí'],['Bảng tuần hoàn dễ nhớ','Hóa học']];
+function show(){
+  const q=$('#q').value.toLowerCase();
+  const found=docs.filter(d=>d.join(' ').toLowerCase().includes(q));
+  $('#list').innerHTML=found.map(d=>`<div class="card row"><div><b>${d[0]}</b><br>${d[1]}</div><button>Xem</button></div>`).join('');
+  $('#empty').hidden=found.length>0;
+}
+$('#q').oninput=show;show();
+$$('[data-m]').forEach(b=>b.onclick=()=>{const c=$('.hero');c.classList.remove('ru','heo');if(b.dataset.m)c.classList.add(b.dataset.m);
+c.querySelector('p b').textContent={'':'Cây của bạn đang xanh tốt',ru:'Cây hơi rũ rồi',heo:'Cây đang héo, cần được tưới'}[b.dataset.m]});
+$('#pw').oninput=e=>{const v=e.target.value,n=(v.length>=8)+/[A-Z]/.test(v)+/\d/.test(v)+/\W/.test(v);$('#tree').textContent=v?['🌱','🌱','🌿','🪴','🌳'][n]:'🌰'};
+$$('.book').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;show();go('docs')});
+$$('.pet').forEach(b=>b.onclick=()=>{$$('.pet').forEach(x=>x.classList.toggle('sel',x===b));$('#pet').textContent=b.textContent});
+$('#dark').onclick=e=>{const on=document.documentElement.classList.toggle('dark');e.target.textContent=on?'Tắt':'Bật';e.target.setAttribute('aria-pressed',on)};
+$('#fx').onclick=e=>{const off=document.body.classList.toggle('calm');e.target.textContent=off?'Bật':'Tắt';e.target.setAttribute('aria-pressed',!off)};
+</script>
+</body>
+</html>
