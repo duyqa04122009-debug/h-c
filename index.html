@@ -111,6 +111,7 @@ nav span{display:block;font-size:20px}
     <button id="signin" style="width:100%;margin-bottom:8px">Đăng nhập</button>
     <button id="google" style="width:100%;margin-bottom:8px">Tiếp tục với Google</button>
     <p id="msg" role="status" style="text-align:center"></p>
+    <button id="signout" style="width:100%;margin-bottom:8px" hidden>Đăng xuất</button>
     <button data-go="home" style="width:100%">Xem thử với vai khách</button>
   </div>
 </section>
@@ -165,8 +166,12 @@ const app=initializeApp(config),auth=A.getAuth(app),db=F.getFirestore(app);
 let user=null,snap=[];
 const draw=()=>window.setDocs(snap.map(d=>{const x=d.data();return [x.title,x.subject,x.link,user&&user.uid===x.uid?d.id:null]}));
 F.onSnapshot(F.query(F.collection(db,'docs'),F.orderBy('time','desc'),F.limit(50)),q=>{snap=q.docs;draw()},()=>{$('#pmsg').textContent='Không tải được tài liệu.'});
-A.onAuthStateChanged(auth,u=>{user=u;$('#add').hidden=!u;say(u?'Đã đăng nhập: '+(u.email||u.displayName):'');draw()});
-const run=f=>async()=>{try{await f()}catch(e){say('Chưa được, hãy kiểm tra lại ('+e.code+')')}};
+A.onAuthStateChanged(auth,u=>{user=u;$('#add').hidden=!u;['signup','signin','google'].forEach(i=>$('#'+i).hidden=!!u);$('#signout').hidden=!u;say(u?'Đã đăng nhập: '+(u.email||u.displayName):'');draw()});
+const err={'auth/popup-closed-by-user':'Cửa sổ Google đã đóng trước khi xong. Bấm lại và chọn tài khoản nhé.',
+'auth/invalid-credential':'Sai email hoặc mật khẩu.','auth/email-already-in-use':'Email này đã đăng ký, hãy bấm Đăng nhập.',
+'auth/weak-password':'Mật khẩu cần ít nhất 6 ký tự.','auth/invalid-email':'Email chưa đúng.'};
+const run=f=>async()=>{say('Đang xử lý...');try{const r=await f();say('Đã đăng nhập: '+r.user.email)}catch(e){say(err[e.code]||'Chưa được ('+e.code+')')}};
+$('#signout').onclick=()=>A.signOut(auth);
 const cred=()=>[auth,$('#login input[type=email]').value,$('#pw').value];
 $('#signup').onclick=run(()=>A.createUserWithEmailAndPassword(...cred()));
 $('#signin').onclick=run(()=>A.signInWithEmailAndPassword(...cred()));
