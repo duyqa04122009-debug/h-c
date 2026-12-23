@@ -111,9 +111,11 @@ nav span{display:block;font-size:20px}
     <button id="signin" style="width:100%;margin-bottom:8px">Đăng nhập</button>
     <button id="google" style="width:100%;margin-bottom:8px">Tiếp tục với Google</button>
     <p id="msg" role="status" style="text-align:center"></p>
+    <p id="uid" style="font-size:13px;text-align:center;user-select:all;word-break:break-all"></p>
     <button id="signout" style="width:100%;margin-bottom:8px" hidden>Đăng xuất</button>
     <button data-go="home" style="width:100%">Xem thử với vai khách</button>
   </div>
+  <div class="card" id="admin" hidden></div>
 </section>
 <p class="note">Bản mẫu giao diện, số liệu và bài đăng chỉ để minh họa.</p>
 </main>
@@ -142,6 +144,7 @@ function show(){
   const x=document.createElement('div'),b=document.createElement('b');b.textContent=d[0];x.append(b,document.createElement('br'),d[1]);c.append(x);
   const v=document.createElement('button');v.textContent=d[2]?'Xem':'Mẫu';v.onclick=()=>d[2]&&d[2].startsWith('https://')&&open(d[2],'_blank','noopener');c.append(v);
   if(d[3]){const r=document.createElement('button');r.textContent='Xóa';r.onclick=()=>confirm('Xóa tài liệu này?')&&window.removeDoc(d[3]);c.append(r)}
+  if(d[4]){const p=document.createElement('button');p.textContent='Báo cáo';p.onclick=()=>window.report(d[4]);c.append(p)}
   return c}));
   $('#empty').hidden=found.length>0;
 }
@@ -149,7 +152,7 @@ $('#q').oninput=show;show();
 window.setDocs=a=>{docs=a;show()};
 $$('[data-m]').forEach(b=>b.onclick=()=>{const c=$('.hero');c.classList.remove('ru','heo');if(b.dataset.m)c.classList.add(b.dataset.m);
 c.querySelector('p b').textContent={'':'Cây của bạn đang xanh tốt',ru:'Cây hơi rũ rồi',heo:'Cây đang héo, cần được tưới'}[b.dataset.m]});
-$('#pw').oninput=e=>{const v=e.target.value,n=(v.length>=8)+/[A-Z]/.test(v)+/\d/.test(v)+/\W/.test(v);$('#tree').textContent=v?['🌱','🌱','🌿','🪴','🌳'][n]:'🌰'};
+$('#pw').oninput=e=>{const v=e.target.value,n=(v.length>=8)+/[A-Z]/.test(v)+/\d/.test(v)+/\W/.test(v);$('#tree').src=v?['https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Seedling/3D/seedling_3d.png', 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Seedling/3D/seedling_3d.png', 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Herb/3D/herb_3d.png', 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Potted%20plant/3D/potted_plant_3d.png', 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Deciduous%20tree/3D/deciduous_tree_3d.png'][n]:'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chestnut/3D/chestnut_3d.png'};
 $$('.book').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;show();go('docs')});
 $$('.pet').forEach(b=>b.onclick=()=>{$$('.pet').forEach(x=>x.classList.toggle('sel',x===b));$('#pet').innerHTML=b.innerHTML});
 $('#dark').onclick=e=>{const on=document.documentElement.classList.toggle('dark');e.target.textContent=on?'Tắt':'Bật';e.target.setAttribute('aria-pressed',on)};
@@ -163,10 +166,15 @@ else{
 const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
 const [{initializeApp},A,F]=await Promise.all([import(V+'app.js'),import(V+'auth.js'),import(V+'firestore.js')]);
 const app=initializeApp(config),auth=A.getAuth(app),db=F.getFirestore(app);
-let user=null,snap=[];
-const draw=()=>window.setDocs(snap.map(d=>{const x=d.data();return [x.title,x.subject,x.link,user&&user.uid===x.uid?d.id:null]}));
+let user=null,snap=[],admin=false;
+const draw=()=>window.setDocs(snap.map(d=>{const x=d.data();const mine=user&&user.uid===x.uid;return [x.title,x.subject,x.link,mine||admin?d.id:null,user&&!mine?d.id:null]}));
 F.onSnapshot(F.query(F.collection(db,'docs'),F.orderBy('time','desc'),F.limit(50)),q=>{snap=q.docs;draw()},()=>{$('#pmsg').textContent='Không tải được tài liệu.'});
-A.onAuthStateChanged(auth,u=>{user=u;$('#add').hidden=!u;['signup','signin','google'].forEach(i=>$('#'+i).hidden=!!u);$('#signout').hidden=!u;say(u?'Đã đăng nhập: '+(u.email||u.displayName):'');draw()});
+window.report=async id=>{const d=snap.find(d=>d.id===id);if(!d||!confirm('Báo cáo tài liệu này là vi phạm?'))return;
+ try{await F.setDoc(F.doc(db,'reports',id+'_'+user.uid),{docId:id,title:d.data().title,owner:d.data().uid,by:user.uid,time:F.serverTimestamp()});alert('Đã gửi báo cáo.')}catch(e){alert('Không gửi được. Có thể bạn đã báo cáo tài liệu này rồi.')}};
+A.onAuthStateChanged(auth,async u=>{user=u;admin=false;$('#admin').hidden=true;
+['#login input[type=email]','#pw','#tree'].forEach(i=>$(i).hidden=!!u);
+if(u){try{admin=(await F.getDoc(F.doc(db,'admins',u.uid))).exists()}catch(e){}
+ $('#uid').textContent='Mã tài khoản (UID): '+u.uid;if(admin)(await import('./admin.js')).start(F,db)}else $('#uid').textContent='';$('#add').hidden=!u;['signup','signin','google'].forEach(i=>$('#'+i).hidden=!!u);$('#signout').hidden=!u;say(u?'Đã đăng nhập: '+(u.email||u.displayName):'');draw()});
 const err={'auth/popup-closed-by-user':'Cửa sổ Google đã đóng trước khi xong. Bấm lại và chọn tài khoản nhé.',
 'auth/invalid-credential':'Sai email hoặc mật khẩu.','auth/email-already-in-use':'Email này đã đăng ký, hãy bấm Đăng nhập.',
 'auth/weak-password':'Mật khẩu cần ít nhất 6 ký tự.','auth/invalid-email':'Email chưa đúng.'};

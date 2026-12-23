@@ -1,16 +1,36 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    match /bans/{uid} {
+      allow read, write: if isAdmin();
+    }
     match /docs/{id} {
       allow read: if true;
       allow create: if request.auth != null
+        && !exists(/databases/$(database)/documents/bans/$(request.auth.uid))
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.title is string
         && request.resource.data.title.size() <= 100
         && request.resource.data.subject is string
         && request.resource.data.subject.size() <= 30
         && request.resource.data.link.matches('https://.*');
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow delete: if isAdmin()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && id == request.resource.data.docId + '_' + request.auth.uid
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.title == get(/databases/$(database)/documents/docs/$(request.resource.data.docId)).data.title
+        && request.resource.data.owner == get(/databases/$(database)/documents/docs/$(request.resource.data.docId)).data.uid;
+      allow read, delete: if isAdmin();
     }
   }
 }
