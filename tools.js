@@ -3,6 +3,7 @@ box.innerHTML=`<h2>Công cụ</h2>
 <div class="card"><b>Làm nét bài chụp</b><input type="file" accept="image/*" id="f1"><div id="o1"></div></div>
 <div class="card"><b>Ảnh thành PDF</b><input type="file" accept="image/*" multiple id="f2"><p id="o2"></p></div>
 <div class="card"><b>Lấy chữ từ ảnh (OCR)</b><input type="file" accept="image/*" id="f3">
+<p id="warn" role="status"></p>
 <textarea id="o3" rows="6" placeholder="Chữ sẽ hiện ở đây, bạn cũng có thể tự dán vào" aria-label="Văn bản"></textarea>
 <button id="say">Đọc thành tiếng</button> <button id="hush">Dừng</button></div>
 <div class="card"><b>Tính điểm trung bình môn</b><input id="g1" inputmode="decimal" placeholder="Điểm thường xuyên, cách nhau bằng dấu cách">
@@ -30,7 +31,10 @@ $('#f2').onchange=async e=>{const files=[...e.target.files],o=$('#o2');if(!files
   }catch(err){o.textContent='Chưa tạo được PDF, thử lại nhé.'}};
 $('#f3').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=$('#o3');t.value='Đang đọc chữ, lần đầu hơi lâu...';
   try{if(!window.Tesseract)await script('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
-    const r=await window.Tesseract.recognize(await load(f),'vie+eng');t.value=r.data.text.trim()||'Không thấy chữ trong ảnh.'
+    $('#warn').textContent='';const c=await load(f),x=c.getContext('2d'),img=x.getImageData(0,0,c.width,c.height),d=img.data;
+    for(let i=0;i<d.length;i+=4){const v=(.3*d[i]+.59*d[i+1]+.11*d[i+2]-128)*1.4+128;d[i]=d[i+1]=d[i+2]=v}
+    x.putImageData(img,0,0);const r=await window.Tesseract.recognize(c,'vie+eng');t.value=r.data.text.trim()||'Không thấy chữ trong ảnh.';
+    if(r.data.confidence<60)$('#warn').textContent='Ảnh khó đọc nên chữ có thể sai nhiều. Hãy chụp thẳng, đủ sáng, gần và chỉ lấy phần chữ in.'
   }catch(err){t.value='Chưa đọc được, kiểm tra mạng rồi thử lại.'}};
 $('#say').onclick=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#o3').value);u.lang='vi-VN';speechSynthesis.speak(u)};
 $('#hush').onclick=()=>window.speechSynthesis?.cancel();

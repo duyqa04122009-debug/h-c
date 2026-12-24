@@ -48,6 +48,7 @@ nav span{display:block;font-size:20px}
 .bub button{min-height:32px;font-size:12px;padding:0 10px}
 nav button.new span::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#E5735C;vertical-align:top}
 textarea{width:100%;font:inherit;margin:10px 0;border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card);color:var(--ink)}input[type=file]{padding:10px;font-size:14px}#tools a{display:block;margin-top:8px;color:var(--ink);font-weight:900}
+details summary{font-weight:900;font-size:17px;min-height:32px;cursor:pointer}#study-app details{opacity:1;font-size:16px}.flip{display:block;width:100%;min-height:130px;margin-top:12px;border-radius:24px;font-size:20px}.opt{display:block;width:100%;margin:8px 0}#clock{font-size:48px;font-weight:900;text-align:center;margin:8px}#study-app .main,#pomo{margin-right:8px}
 </style>
 </head>
 <body>
@@ -66,8 +67,6 @@ textarea{width:100%;font:inherit;margin:10px 0;border:2px solid var(--line);bord
     </svg>
     <p><b>Cây của bạn đang xanh tốt</b><br>Chuỗi 5 ngày học liên tiếp</p>
     <button class="main" data-go="study">Học 15 phút để tưới cây</button>
-    <p style="margin:12px 0 6px">Xem thử cây khi bạn vắng</p>
-    <button data-m="">Hôm nay</button> <button data-m="ru">2 ngày</button> <button data-m="heo">4 ngày</button>
   </div>
   <h2>Kệ sách của bạn</h2>
   <div class="shelf">
@@ -77,7 +76,7 @@ textarea{width:100%;font:inherit;margin:10px 0;border:2px solid var(--line);bord
     <button class="book" style="height:104px">Vật lí</button>
     <button class="book" style="height:124px">Hóa học</button>
   </div>
-  <div class="card row"><div><b>Còn 180 ngày</b><br>đến kỳ thi của bạn</div><button data-go="study">Ôn ngay</button></div>
+  <div class="card row"><div id="countdown"></div><button data-go="study">Ôn ngay</button></div>
   <p style="text-align:center;margin-top:28px;font-size:14px;opacity:.7">Made by Xuan Duy</p>
 </section>
 
@@ -94,11 +93,7 @@ textarea{width:100%;font:inherit;margin:10px 0;border:2px solid var(--line);bord
 <section id="study">
   <h1>Học tập</h1>
   <div class="card" id="tools"></div>
-  <div class="card row"><div><b>Flashcard</b><br>Lật thẻ nhớ bài</div><button>Mở</button></div>
-  <div class="card row"><div><b>Quiz và đấu 1v1</b><br>Thử sức với bạn bè</div><button>Mở</button></div>
-  <div class="card row"><div><b>Pomodoro</b><br>25 phút tập trung</div><button>Mở</button></div>
-  <div class="card row"><div><b>Sổ lỗi sai</b><br>Xem lại câu đã sai</div><button>Mở</button></div>
-  <div id="tools"></div>
+  <div id="study-app"></div>
 </section>
 
 <section id="chat">
@@ -143,7 +138,7 @@ textarea{width:100%;font:inherit;margin:10px 0;border:2px solid var(--line);bord
   <p id="msg" role="status" style="text-align:center;margin-top:10px"></p>
   <div class="card" id="admin" hidden></div>
 </section>
-<p class="note">Phần Học và chuỗi ngày trên màn Nhà đang là dữ liệu mẫu.</p>
+<p class="note">Flashcard và chuỗi ngày học được lưu trên máy này.</p>
 </main>
 <nav>
   <button data-go="home" class="sel"><span><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/House/3D/house_3d.png" alt="" width="28" height="28"></span>Nhà</button>
@@ -222,6 +217,6 @@ window.removeDoc=id=>F.deleteDoc(F.doc(db,'docs',id));
 }
 </script>
 <script src="tools.js"></script>
-<script type="module" src="./tools.js"></script>
+<script type="module" src="./study.js"></script>
 </body>
 </html>
