@@ -92,7 +92,7 @@ details summary{font-weight:900;font-size:17px;min-height:32px;cursor:pointer}#s
 
 <section id="study">
   <h1>Học tập</h1>
-  <div class="card" id="tools"></div>
+  <div id="tools"></div>
   <div id="study-app"></div>
 </section>
 
@@ -216,7 +216,8 @@ $('#post').onclick=async()=>{const title=$('#t').value.trim(),subject=$('#m').va
 window.removeDoc=id=>F.deleteDoc(F.doc(db,'docs',id));
 }
 </script>
-<script src="tools.js"></script>
+<script type="module" src="./tools.js"></script>
 <script type="module" src="./study.js"></script>
+<script type="module" src="./ai.js"></script>
 </body>
 </html>
