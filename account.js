@@ -16,6 +16,7 @@ document.querySelector('#signout').after(b);
       const mine=await F.getDocs(F.query(F.collection(db,'docs'),F.where('uid','==',u.uid)));
       await Promise.all(mine.docs.map(d=>F.deleteDoc(d.ref)));
       await F.deleteDoc(F.doc(db,'users',u.uid));
+      await F.deleteDoc(F.doc(db,'board',u.uid));
       await A.deleteUser(u);
       Object.keys(localStorage).filter(k=>k.startsWith('td_')||k==='pet').forEach(k=>localStorage.removeItem(k));
       alert('Đã xóa tài khoản.');location.reload();

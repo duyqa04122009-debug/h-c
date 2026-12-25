@@ -104,7 +104,7 @@ details summary{font-weight:900;font-size:17px;min-height:32px;cursor:pointer}#s
   <h1>Trò chuyện</h1>
   <p class="card" id="needlogin">Đăng nhập để vào phòng chat nhé. <button data-go="login">Đăng nhập</button></p>
   <div id="chatbox" hidden>
-    <div class="tabs"><button data-room="chung" class="sel">Chung</button><button data-room="toan">Toán</button><button data-room="van">Ngữ văn</button><button data-room="anh">Tiếng Anh</button></div>
+    <div class="tabs"><button data-room="chung" class="sel">Chung</button><button data-room="toan">Toán</button><button data-room="van">Ngữ văn</button><button data-room="anh">Tiếng Anh</button><button data-room="ly">Vật lí</button><button data-room="hoa">Hóa học</button><button data-room="sinh">Sinh học</button><button data-room="su">Lịch sử</button><button data-room="dia">Địa lí</button><button data-room="tin">Tin học</button><button data-room="gdcd">GDCD</button><button id="group">🔒 Nhóm riêng</button></div>
     <div class="card" id="msgs" aria-live="polite"></div>
     <div class="row"><div><input id="text" maxlength="500" placeholder="Nhắn gì đó..." aria-label="Tin nhắn"></div><button class="main" id="send" style="margin-top:14px">Gửi</button></div>
     <p id="cmsg" role="status"></p>
@@ -228,6 +228,10 @@ window.removeDoc=id=>F.deleteDoc(F.doc(db,'docs',id));
 <script type="module" src="./exam.js"></script>
 <script type="module" src="./pet.js"></script>
 <script type="module" src="./account.js"></script>
+<script type="module" src="./avatar.js"></script>
+<script type="module" src="./community.js"></script>
+<script type="module" src="./extras.js"></script>
+<script type="module" src="./qa.js"></script>
 <script type="module" src="./ui.js"></script>
 </body>
 </html>

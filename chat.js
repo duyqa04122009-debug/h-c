@@ -10,7 +10,10 @@ export function start(F,db,user,isAdmin){
     stop=F.onSnapshot(F.query(col(),F.orderBy('time','desc'),F.limit(40)),snap=>{
       $('#msgs').replaceChildren(...snap.docs.slice().reverse().map(d=>{
         const x=d.data(),b=document.createElement('div'),n=document.createElement('small'),mine=x.uid===user.uid;
-        b.className='bub'+(mine?' mine':'');n.textContent=x.name;b.append(n,x.text);
+        b.className='bub'+(mine?' mine':'');n.textContent=x.name;
+        const face=new Image(32,32);face.alt='';face.style.cssText='vertical-align:middle;margin-right:6px';
+        face.src=/^https:\/\/cdn\.jsdelivr\.net\/gh\/microsoft\//.test(x.avatar)?x.avatar:'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Seedling/3D/seedling_3d.png';
+        n.prepend(face);b.append(n,x.text);
         if(mine||isAdmin()){const r=document.createElement('button');r.textContent='Xóa';r.onclick=()=>confirm('Xóa tin này?')&&F.deleteDoc(d.ref);b.append(document.createElement('br'),r)}
         return b}));
       $('#msgs').scrollTop=$('#msgs').scrollHeight;
@@ -20,11 +23,16 @@ export function start(F,db,user,isAdmin){
   };
   const send=async()=>{
     const text=$('#text').value.trim();if(!text)return;$('#text').value='';
-    try{await F.addDoc(col(),{text,uid:user.uid,name:(user.displayName||'Bạn mới').slice(0,20),time:F.serverTimestamp()})}
+    try{await F.addDoc(col(),{text,avatar:user.photoURL||'',uid:user.uid,name:(user.displayName||'Bạn mới').slice(0,20),time:F.serverTimestamp()})}
     catch(e){$('#text').value=text;$('#cmsg').textContent='Không gửi được ('+e.code+')'}
   };
   $('#send').onclick=send;$('#text').onkeydown=e=>e.key==='Enter'&&!e.isComposing&&send();
   document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{room=b.dataset.room;document.querySelectorAll('[data-room]').forEach(x=>x.classList.toggle('sel',x===b));listen()});
   $('nav [data-go=chat]').onclick=e=>{e.currentTarget.classList.remove('new');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='chat'));document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('sel',n.dataset.go==='chat'));$('#msgs').scrollTop=$('#msgs').scrollHeight};
+  $('#group').onclick=()=>{
+    const v=prompt('Nhập mã nhóm 6 ký tự để vào, hoặc để trống để tạo nhóm mới:');if(v===null)return;
+    const code=v.trim().toUpperCase()||Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
+    if(!/^[A-Z0-9]{6}$/.test(code))return alert('Mã gồm đúng 6 chữ hoặc số.');
+    room='p_'+code;document.querySelectorAll('[data-room]').forEach(x=>x.classList.remove('sel'));listen();$('#cmsg').textContent='Mã nhóm: '+code+' (gửi mã này cho bạn bè)'};
   listen();
 }
