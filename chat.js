@@ -22,11 +22,12 @@ export function start(F,db,user,isAdmin){
     },()=>{$('#cmsg').textContent='Không tải được tin nhắn. Kiểm tra lại Rules.'});
   };
   const send=async()=>{
-    const text=$('#text').value.trim();if(!text)return;$('#text').value='';
+    const box=$('#text'),text=box.value.trim();if(!text)return;
+    box.blur();box.value='';setTimeout(()=>{box.value='';box.focus()},30); // bàn phím tiếng Việt hay giữ lại chữ đang gõ
     try{await F.addDoc(col(),{text,avatar:user.photoURL||'',uid:user.uid,name:(user.displayName||'Bạn mới').slice(0,20),time:F.serverTimestamp()})}
     catch(e){$('#text').value=text;$('#cmsg').textContent='Không gửi được ('+e.code+')'}
   };
-  $('#send').onclick=send;$('#text').onkeydown=e=>e.key==='Enter'&&!e.isComposing&&send();
+  $('#send').onclick=send;$('#text').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)send()}; // không được trả về false, nếu không phím xóa bị chặn
   document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{room=b.dataset.room;document.querySelectorAll('[data-room]').forEach(x=>x.classList.toggle('sel',x===b));listen()});
   $('nav [data-go=chat]').onclick=e=>{e.currentTarget.classList.remove('new');document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='chat'));document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('sel',n.dataset.go==='chat'));$('#msgs').scrollTop=$('#msgs').scrollHeight};
   $('#group').onclick=()=>{
@@ -34,5 +35,7 @@ export function start(F,db,user,isAdmin){
     const code=v.trim().toUpperCase()||Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
     if(!/^[A-Z0-9]{6}$/.test(code))return alert('Mã gồm đúng 6 chữ hoặc số.');
     room='p_'+code;document.querySelectorAll('[data-room]').forEach(x=>x.classList.remove('sel'));listen();$('#cmsg').textContent='Mã nhóm: '+code+' (gửi mã này cho bạn bè)'};
+  if(!$('#clear')){const x=document.createElement('button');x.id='clear';x.type='button';x.textContent='✕';x.setAttribute('aria-label','Xóa chữ đang gõ');x.style.cssText='margin-top:14px;padding:0 14px';
+    x.onclick=()=>{const box=$('#text');box.blur();box.value='';box.focus()};$('#send').before(x)}
   listen();
 }
