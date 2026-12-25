@@ -54,4 +54,5 @@ $('#pomo').onclick=()=>{if(timer)return stop();const end=Date.now()+25*6e4;$('#p
 function exam(){const v=$('#exam').value,box=$('#countdown');if(!v)return box.replaceChildren(el('b','Chưa đặt ngày thi'),el('br'),'Đặt ở mục Học');
   const n=day(new Date(v+'T12:00'))-day();box.replaceChildren(el('b',n>0?`Còn ${n} ngày`:n===0?'Thi hôm nay':'Kỳ thi đã qua'),el('br'),n>0?'đến kỳ thi của bạn':'')}
 $('#exam').value=get('exam','');$('#exam').onchange=()=>{set('exam',$('#exam').value);exam()};
+addEventListener('td-cards',()=>{cards=get('cards',[]);card();quiz()});
 card();quiz();wrong();exam();tree();
