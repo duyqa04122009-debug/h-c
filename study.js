@@ -15,7 +15,7 @@ function studied(){if(days.at(-1)!==day()){days=[...days,day()].slice(-400);set(
 
 $('#study-app').innerHTML=`
 <details class="card"><summary>Flashcard</summary><input id="front" placeholder="Mặt trước (câu hỏi)"><input id="back" placeholder="Mặt sau (đáp án)">
-<button class="main" id="addcard">Thêm thẻ</button><button class="flip" id="flip"></button><p id="count"></p><button id="next">Thẻ tiếp</button> <button id="del">Xóa thẻ này</button></details>
+<button class="main" id="addcard">Thêm thẻ</button><button class="flip" id="flip"></button><p id="count"></p><button class="main" id="know">Nhớ</button> <button id="forgot">Quên</button> <button id="next">Thẻ tiếp</button> <button id="del">Xóa thẻ này</button></details>
 <details class="card"><summary>Quiz từ thẻ của bạn</summary><div id="quiz"></div><button id="newq">Câu mới</button></details>
 <details class="card"><summary>Sổ lỗi sai</summary><div id="wrong"></div></details>
 <details class="card"><summary>Pomodoro 25 phút</summary><p id="clock">25:00</p><button class="main" id="pomo">Bắt đầu</button></details>
@@ -25,6 +25,11 @@ let i=0,back=false;
 function card(){const c=cards[i];$('#flip').textContent=c?c[back?1:0]:'Chưa có thẻ. Thêm thẻ đầu tiên nhé.';$('#count').textContent=c?`Thẻ ${i+1}/${cards.length}, chạm để lật`:''}
 $('#addcard').onclick=()=>{const f=$('#front').value.trim(),b=$('#back').value.trim();if(!f||!b)return;cards.push([f,b]);set('cards',cards);i=cards.length-1;back=false;$('#front').value=$('#back').value='';card()};
 $('#flip').onclick=()=>{if(!cards.length)return;back=!back;if(back)studied();card()};
+// ôn ngắt quãng: mỗi thẻ là [trước, sau, cấp, ngày ôn lại]
+function rate(ok){const c=cards[i];if(!c)return;c[2]=ok?Math.min((c[2]||0)+1,5):0;c[3]=day()+[0,1,3,7,14,30][c[2]];set('cards',cards);studied();
+  const due=cards.map((x,k)=>k).filter(k=>k!==i&&(cards[k][3]||0)<=day());back=false;
+  if(due.length){i=due[0];card()}else{card();$('#count').textContent='Hôm nay đã ôn hết thẻ đến hạn.'}}
+$('#know').onclick=()=>rate(true);$('#forgot').onclick=()=>rate(false);
 $('#next').onclick=()=>{if(cards.length){i=(i+1)%cards.length;back=false;card()}};
 $('#del').onclick=()=>{if(cards.length&&confirm('Xóa thẻ này?')){cards.splice(i,1);set('cards',cards);i=0;back=false;card()}};
 
@@ -54,5 +59,5 @@ $('#pomo').onclick=()=>{if(timer)return stop();const end=Date.now()+25*6e4;$('#p
 function exam(){const v=$('#exam').value,box=$('#countdown');if(!v)return box.replaceChildren(el('b','Chưa đặt ngày thi'),el('br'),'Đặt ở mục Học');
   const n=day(new Date(v+'T12:00'))-day();box.replaceChildren(el('b',n>0?`Còn ${n} ngày`:n===0?'Thi hôm nay':'Kỳ thi đã qua'),el('br'),n>0?'đến kỳ thi của bạn':'')}
 $('#exam').value=get('exam','');$('#exam').onchange=()=>{set('exam',$('#exam').value);exam()};
-addEventListener('td-cards',()=>{cards=get('cards',[]);card();quiz()});
+addEventListener('td-cards',()=>{cards=get('cards',[]);days=get('days',[]);i=Math.min(i,Math.max(0,cards.length-1));card();quiz();wrong();tree();$('#exam').value=get('exam','');exam()});
 card();quiz();wrong();exam();tree();

@@ -201,7 +201,7 @@ window.report=async id=>{const d=snap.find(d=>d.id===id);if(!d||!confirm('Báo c
 A.onAuthStateChanged(auth,async u=>{user=u;admin=false;$('#admin').hidden=true;
 $('#form').hidden=!!u;$('#prof').hidden=!u;if(u){$('#name').textContent=u.displayName||'Bạn mới';$('#mail').textContent=u.email;$('#ava').innerHTML=$('#pet').innerHTML.replaceAll('"72"','"88"').replaceAll('"44"','"88"')}
 if(u){try{admin=(await F.getDoc(F.doc(db,'admins',u.uid))).exists()}catch(e){}
-if(admin)(await import('./admin.js')).start(F,db)}$('#add').hidden=!u;(await import('./chat.js')).start(F,db,u,()=>admin);say('');draw()});
+if(admin)(await import('./admin.js')).start(F,db)}$('#add').hidden=!u;(await import('./chat.js')).start(F,db,u,()=>admin);(await import('./album.js')).start(F,db,u);say('');draw()});
 const err={'auth/popup-closed-by-user':'Cửa sổ Google đã đóng trước khi xong. Bấm lại và chọn tài khoản nhé.',
 'auth/invalid-credential':'Sai email hoặc mật khẩu.','auth/email-already-in-use':'Email này đã đăng ký, hãy bấm Đăng nhập.',
 'auth/weak-password':'Mật khẩu cần ít nhất 6 ký tự.','auth/invalid-email':'Email chưa đúng.'};
@@ -224,5 +224,8 @@ window.removeDoc=id=>F.deleteDoc(F.doc(db,'docs',id));
 <script type="module" src="./study.js"></script>
 <script type="module" src="./ai.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');</script>
+<script type="module" src="./sync.js"></script>
+<script type="module" src="./exam.js"></script>
+<script type="module" src="./ui.js"></script>
 </body>
 </html>
