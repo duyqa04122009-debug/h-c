@@ -11,7 +11,7 @@ function tree(){
   c.classList.toggle('ru',gap>=2&&gap<4);c.classList.toggle('heo',gap>=4);
   c.querySelector('p').replaceChildren(el('b',gap>=4?'Cây đang héo, cần được tưới':gap>=2?'Cây hơi rũ rồi':'Cây của bạn đang xanh tốt'),el('br'),n?`Chuỗi ${n} ngày học liên tiếp`:'Học một chút để bắt đầu chuỗi ngày');
 }
-function studied(){if(days.at(-1)!==day()){days=[...days,day()].slice(-400);set('days',days)}tree()}
+function studied(){if(days.at(-1)!==day()){days=[...days,day()].slice(-400);set('days',days)}tree();dispatchEvent(new Event('td-studied'))}
 
 $('#study-app').innerHTML=`
 <details class="card"><summary>Flashcard</summary><input id="front" placeholder="Mặt trước (câu hỏi)"><input id="back" placeholder="Mặt sau (đáp án)">
@@ -54,7 +54,7 @@ let timer=null;
 const stop=()=>{clearInterval(timer);timer=null;$('#pomo').textContent='Bắt đầu';$('#clock').textContent='25:00'};
 $('#pomo').onclick=()=>{if(timer)return stop();const end=Date.now()+25*6e4;$('#pomo').textContent='Hủy';
   timer=setInterval(()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('#clock').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-    if(!s){stop();studied();alert('Xong 25 phút! Nghỉ 5 phút nhé.')}},500)};
+    if(!s){stop();studied();dispatchEvent(new Event('td-pomo'));alert('Xong 25 phút! Nghỉ 5 phút nhé.')}},500)};
 
 function exam(){const v=$('#exam').value,box=$('#countdown');if(!v)return box.replaceChildren(el('b','Chưa đặt ngày thi'),el('br'),'Đặt ở mục Học');
   const n=day(new Date(v+'T12:00'))-day();box.replaceChildren(el('b',n>0?`Còn ${n} ngày`:n===0?'Thi hôm nay':'Kỳ thi đã qua'),el('br'),n>0?'đến kỳ thi của bạn':'')}

@@ -24,7 +24,7 @@ async function ask(mode,hint){
   try{
     const {getAuth}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
     const user=getAuth().currentUser;if(!user)return say('Đăng nhập để dùng AI nhé.');
-    const r=await fetch(WORKER_URL,{method:'POST',headers:{authorization:'Bearer '+await user.getIdToken(),'content-type':'application/json'},body:JSON.stringify({mode,text:hint?'QUAN TRỌNG: chỉ gợi ý hướng làm và bước đầu tiên, tuyệt đối không nêu đáp án.\n'+text:text,image:file?await shrink(file):null})});
+    const r=await fetch(WORKER_URL,{method:'POST',headers:{authorization:'Bearer '+await user.getIdToken(),'content-type':'application/json'},body:JSON.stringify({configPath:new URL('./firebase-config.js',location.href).pathname,mode,text:hint?'QUAN TRỌNG: chỉ gợi ý hướng làm và bước đầu tiên, tuyệt đối không nêu đáp án.\n'+text:text,image:file?await shrink(file):null})});
     const d=await r.json();if(!r.ok)return say(d.error);
     if(mode==='solve'){const p=el('p',d.answer);p.style.whiteSpace='pre-wrap';out.replaceChildren(p);if(hint){const b=el('button','Vẫn bí, xem lời giải');b.onclick=()=>ask('solve');out.append(b)}}
     else{const q=JSON.parse(d.answer.slice(d.answer.indexOf('{'),d.answer.lastIndexOf('}')+1)).questions;out.replaceChildren(...q.map(question));

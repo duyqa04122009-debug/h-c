@@ -1,6 +1,6 @@
 // Đồng bộ thẻ, chuỗi ngày, sổ lỗi, ngày thi theo tài khoản
 const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
-const KEYS=['cards','days','wrong','exam'];
+const KEYS=['cards','days','wrong','exam','pet'];
 const read=()=>JSON.stringify(Object.fromEntries(KEYS.map(k=>{try{return [k,JSON.parse(localStorage['td_'+k])]}catch(e){return [k,k==='exam'?'':[]]}})));
 const write=d=>{KEYS.forEach(k=>localStorage['td_'+k]=JSON.stringify(d[k]??(k==='exam'?'':[])));dispatchEvent(new Event('td-cards'))};
 const union=(a,b,key)=>[...new Map([...(b||[]),...(a||[])].map(x=>[key(x),x])).values()];
@@ -19,7 +19,7 @@ const union=(a,b,key)=>[...new Map([...(b||[]),...(a||[])].map(x=>[key(x),x])).v
       if(owner&&owner!==u.uid)write(cloud||{});
       else if(cloud){
         const unchanged=owner&&localStorage.td_last===read();
-        write(unchanged?cloud:{cards:union(mine.cards,cloud.cards,c=>c[0]),days:union(mine.days,cloud.days,d=>d).sort((a,b)=>a-b),wrong:union(mine.wrong,cloud.wrong,w=>w[0]),exam:mine.exam||cloud.exam});
+        write(unchanged?cloud:{cards:union(mine.cards,cloud.cards,c=>c[0]),days:union(mine.days,cloud.days,d=>d).sort((a,b)=>a-b),wrong:union(mine.wrong,cloud.wrong,w=>w[0]),exam:mine.exam||cloud.exam,pet:(cloud.pet?.xp||0)>(mine.pet?.xp||0)?cloud.pet:mine.pet});
       }
       localStorage.td_owner=u.uid;ref=r;last=cloud?snap.data().data:'';
       await push();localStorage.td_last=read();
