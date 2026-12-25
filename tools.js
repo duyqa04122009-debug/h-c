@@ -6,7 +6,7 @@ box.innerHTML=`<h2>Công cụ</h2>
 <p id="warn" role="status"></p>
 <textarea id="o3" rows="6" placeholder="Chữ sẽ hiện ở đây, bạn cũng có thể tự dán vào" aria-label="Văn bản"></textarea>
 <button id="say">Đọc thành tiếng</button> <button id="hush">Dừng</button></div>
-<div class="card"><b>Tính điểm trung bình môn</b><input id="g1" inputmode="decimal" placeholder="Điểm thường xuyên, cách nhau bằng dấu cách">
+<div class="card"><b>Tính điểm trung bình môn</b><input id="g1" inputmode="decimal" placeholder="Điểm thường xuyên, VD: 8 9 7,5"><button type="button" id="addg">+ Thêm điểm tiếp theo</button>
 <input id="g2" inputmode="decimal" placeholder="Điểm giữa kỳ"><input id="g3" inputmode="decimal" placeholder="Điểm cuối kỳ"><p id="o4" role="status"></p></div>`;
 const $=s=>box.querySelector(s);
 const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
@@ -38,7 +38,8 @@ $('#f3').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=$('#o
   }catch(err){t.value='Chưa đọc được, kiểm tra mạng rồi thử lại.'}};
 $('#say').onclick=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#o3').value);u.lang='vi-VN';speechSynthesis.speak(u)};
 $('#hush').onclick=()=>window.speechSynthesis?.cancel();
-const nums=s=>s.trim()?s.trim().split(/\s+/).map(n=>Number(n.replace(',','.'))):[];
+$('#addg').onclick=()=>{const i=$('#g1');if(i.value.trim())i.value=i.value.trim()+' ';i.focus();i.setSelectionRange(i.value.length,i.value.length)};
+const nums=s=>s.trim()?s.trim().split(/[\s;\/]+/).map(n=>Number(n.replace(',','.'))):[];
 ['#g1','#g2','#g3'].forEach(i=>$(i).oninput=()=>{const a=nums($('#g1').value),b=nums($('#g2').value),c=nums($('#g3').value),all=[...a,...b,...c];
   if(all.some(n=>!(n>=0&&n<=10)))return $('#o4').textContent='Điểm phải từ 0 đến 10.';
   $('#o4').textContent=a.length&&b.length===1&&c.length===1?'Trung bình môn: '+((a.reduce((x,y)=>x+y,0)+2*b[0]+3*c[0])/(a.length+5)).toFixed(1):''});

@@ -47,7 +47,7 @@ nav span{display:block;font-size:20px}
 .bub.mine{align-self:flex-end;background:var(--green);color:#2F3B2F}.bub small{display:block;font-weight:900}
 .bub button{min-height:32px;font-size:12px;padding:0 10px}
 nav button.new span::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#E5735C;vertical-align:top}
-textarea{width:100%;font:inherit;margin:10px 0;border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card);color:var(--ink)}input[type=file]{padding:10px;font-size:14px}#tools a{display:block;margin-top:8px;color:var(--ink);font-weight:900}
+select{width:100%;margin:10px 0}textarea{width:100%;font:inherit;margin:10px 0;border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card);color:var(--ink)}input[type=file]{padding:10px;font-size:14px}#tools a{display:block;margin-top:8px;color:var(--ink);font-weight:900}
 details summary{font-weight:900;font-size:17px;min-height:32px;cursor:pointer}#study-app details{opacity:1;font-size:16px}.flip{display:block;width:100%;min-height:130px;margin-top:12px;border-radius:24px;font-size:20px}.opt{display:block;width:100%;margin:8px 0}#clock{font-size:48px;font-weight:900;text-align:center;margin:8px}#study-app .main,#pomo{margin-right:8px}
 </style>
 <link rel="manifest" href="./manifest.json">
@@ -227,6 +227,7 @@ window.removeDoc=id=>F.deleteDoc(F.doc(db,'docs',id));
 <script type="module" src="./sync.js"></script>
 <script type="module" src="./exam.js"></script>
 <script type="module" src="./pet.js"></script>
+<script type="module" src="./account.js"></script>
 <script type="module" src="./ui.js"></script>
 </body>
 </html>
