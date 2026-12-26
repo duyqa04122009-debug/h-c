@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "306348395186",
+    "project_id": "xuan-duy-study",
+    "storage_bucket": "xuan-duy-study.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:306348395186:android:b093bd11454b17cbd717ab",
+        "android_client_info": {
+          "package_name": "com.tude.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "306348395186-gtovje13tsureb0ppa6ccbhsc9f6oeb8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tude.app",
+            "certificate_hash": "94bc366dc76eec24bcd0ba733b6eb1a78d155173"
+          }
+        },
+        {
+          "client_id": "306348395186-fhh1fahesgp7v0fnuv32othbph29e638.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDG609rSh3zKltjWzKN50BdqZudWW1-gTM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "306348395186-fhh1fahesgp7v0fnuv32othbph29e638.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
